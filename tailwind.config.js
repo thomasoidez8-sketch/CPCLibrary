@@ -7,6 +7,10 @@ module.exports = {
         extend: {
             colors: {
                 background: "#beefef",
+                lines: "#a8acb3",
+                borders: '#6c6f73',
+                diskId: '#7a7d82',
+                accent: "#ea7a53"
             },
             fontFamily: {
                 anton: ["anton"],

@@ -1,10 +1,11 @@
 import { Image, Text, View } from 'react-native'
-import React from 'react'
 
-export default function Disquette() {
+export default function Disquette({item}: { item: DisquetteData }) {
     return (
-      <View>
-        <Image source={require("@/assets/CPCLibrary/images/disquette.png")}/>
+      <View style={{flex:1}} className='line'>
+        <Image source={require("@/assets/CPCLibrary/images/disquette.png")} className='disk_img' resizeMode='contain'/>
+
+        <Text className='disk_id'>{item.id}</Text>
       </View>
     )
 }

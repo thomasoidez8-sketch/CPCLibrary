@@ -3,16 +3,42 @@
 @tailwind utilities;
 
 @layer components {
+    .safe_area {
+        @apply flex-1 bg-slate-200;
+    }
     .mainscreen {
-        @apply bg-background flex-1 flex-col items-center min-h-[90vh] justify-center;
+        @apply bg-background flex-1 flex-col items-center min-h-[90vh] w-[100vw] justify-center py-5;
     }
     .title {
         @apply font-anton text-[4rem];
     }
-    .image {
+    .logo {
         @apply h-48
     }
     .text {
         @apply font-amstrad text-[1rem];
+    }
+
+    .line {
+        @apply flex-row justify-between items-center w-[95vw] my-2 py-1 bg-lines border-borders border-solid border-2 rounded-lg;
+    }
+    .disk_img {
+        @apply z-20 h-20 w-20;
+    }
+    .disk_id {
+        @apply z-10 text-[5rem] text-diskId font-semibold pr-4;
+    }
+
+    .tabs-icon {
+        @apply items-center justify-center;
+    }
+    .tabs-pill {
+        @apply items-center justify-center rounded-full p-2.5;
+    }
+    .tabs-active{
+        @apply bg-accent;
+    }
+    .tabs-glyph{
+        @apply w-[22px] h-[22px];
     }
 }

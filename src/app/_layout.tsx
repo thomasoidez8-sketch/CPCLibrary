@@ -2,6 +2,7 @@ import "../global.css";
 
 import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function RootLayout() {
   const [loaded] = useFonts({
@@ -11,5 +12,9 @@ export default function RootLayout() {
 
   if (!loaded) return null;
 
-  return <Stack screenOptions={{headerShown: false}}/>;
+  return (
+    <SafeAreaView className="safe_area">
+      <Stack screenOptions={{headerShown: false}}/>
+    </SafeAreaView>
+  );
 }
