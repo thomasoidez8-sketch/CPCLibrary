@@ -10,7 +10,7 @@ module.exports = {
                 lines: "#a8acb3",
                 borders: '#6c6f73',
                 diskId: '#7a7d82',
-                accent: "#ea7a53"
+                chosen: "#0cabf0"
             },
             fontFamily: {
                 anton: ["anton"],

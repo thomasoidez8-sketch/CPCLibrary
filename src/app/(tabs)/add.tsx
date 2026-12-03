@@ -1,12 +1,21 @@
-import React, { Component } from 'react'
-import { Text, View } from 'react-native'
+import React, { useState } from 'react'
+import { Text, TextInput, View } from 'react-native'
+import AjoutJeu from '@/components/AjoutJeu';
 
-export default class add extends Component {
-  render() {
+export default function add () {
+    const [name, setName] = useState("");
+
     return (
-      <View>
-        <Text> textInComponent </Text>
+      <View className='mainscreen'>
+        <Text className='title2'> Ajouter une disquette </Text>
+        <Text>-------------------------------------</Text>
+        <TextInput
+            placeholder='Dream Team Collection'
+            onChangeText={(name => setName(name))}
+            className='input'
+        />
+        <AjoutJeu/>
       </View>
     )
   }
-}
+

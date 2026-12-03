@@ -15,7 +15,7 @@ const TabLayout = () => {
   };
 
   return (
-      <Tabs screenOptions={{ headerShown: false }}>
+      <Tabs screenOptions={{ headerShown: false, tabBarHideOnKeyboard: true }}>
         {tabs.map((tab) => (
             <Tabs.Screen
                 key={tab.name}

@@ -13,7 +13,7 @@ export default function RootLayout() {
   if (!loaded) return null;
 
   return (
-    <SafeAreaView className="safe_area">
+    <SafeAreaView className="safe_area" edges={['top']}>
       <Stack screenOptions={{headerShown: false}}/>
     </SafeAreaView>
   );

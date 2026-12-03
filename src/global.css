@@ -12,6 +12,9 @@
     .title {
         @apply font-anton text-[4rem];
     }
+    .title2 {
+        @apply font-anton text-[2rem];
+    }
     .logo {
         @apply h-48
     }
@@ -29,14 +32,18 @@
         @apply z-10 text-[5rem] text-diskId font-semibold pr-4;
     }
 
+    .input {
+        @apply bg-white w-[60vw] h-[4vh]
+    }
+
     .tabs-icon {
         @apply items-center justify-center;
     }
-    .tabs-pill {
+    .tabs-pill{
         @apply items-center justify-center rounded-full p-2.5;
     }
     .tabs-active{
-        @apply bg-accent;
+        @apply bg-chosen;
     }
     .tabs-glyph{
         @apply w-[22px] h-[22px];
