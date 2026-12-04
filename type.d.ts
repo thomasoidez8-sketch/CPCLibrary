@@ -13,6 +13,17 @@ declare global {
         title: string;
         icon: ImageSourcePropType;
     }
+
+    interface PropsAjout {
+        texte: string;
+        setTexte: (valeur: string) => void;
+    }
+
+    interface JeuData {
+        id: number;
+        name: string;
+        cover?: {url: string};
+    }
 }
 
 export {};

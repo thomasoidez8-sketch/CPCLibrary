@@ -33,7 +33,10 @@
     }
 
     .input {
-        @apply bg-white w-[60vw] h-[4vh]
+        @apply bg-white w-[60vw] h-[4vh];
+    }
+    .proposition {
+        @apply bg-white w-[58vw] h-[4vh] border-borders border-y-2;
     }
 
     .tabs-icon {

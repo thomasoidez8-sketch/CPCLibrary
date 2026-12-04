@@ -41,7 +41,8 @@
             "./assets/CPCLibrary/fonts/Anton-Regular.ttf"
           ]
         }
-      ]
+      ],
+      "expo-sqlite"
     ],
     "experiments": {
       "typedRoutes": true,

@@ -1,9 +1,10 @@
 import React, { useState } from 'react'
 import { Text, TextInput, View } from 'react-native'
-import AjoutJeu from '@/components/AjoutJeu';
+import AjoutJeu from '@/components/AjoutJeu'
 
 export default function add () {
-    const [name, setName] = useState("");
+    const [name, setName] = useState("")
+    const [titre, setTitre] = useState("")
 
     return (
       <View className='mainscreen'>
@@ -14,7 +15,7 @@ export default function add () {
             onChangeText={(name => setName(name))}
             className='input'
         />
-        <AjoutJeu/>
+        <AjoutJeu texte={titre} setTexte={setTitre}/>
       </View>
     )
   }

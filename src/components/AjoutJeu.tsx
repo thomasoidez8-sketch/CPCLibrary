@@ -1,4 +1,4 @@
-import { Text, View } from 'react-native'
+import { Pressable, Text, TextInput, View } from 'react-native'
 import React, {useState, useEffect} from 'react'
 import * as SecureStore from 'expo-secure-store'
 
@@ -16,7 +16,7 @@ export async function getToken() {
 
     const res = await fetch(`${authApi}/token?client_id=${clientId}&client_secret=${clientSecret}&grant_type=client_credentials`, {
         method: 'POST',
-        headers: { 'Conent-Type': 'application/json'},
+        headers: { 'Content-Type': 'application/json'},
     });
 
     const data = await res.json();
@@ -26,16 +26,70 @@ export async function getToken() {
     return data.access_token;
 }
 
-export default function AjoutJeu () {
+export async function getGames(titre: string){
+    const baseUrl = process.env.EXPO_PUBLIC_BASE_API;
+    const clientId = process.env.EXPO_PUBLIC_CLIENT_ID;
+    const token = await SecureStore.getItemAsync('token');
 
-    const [texte, setTexte] = useState("")
+    const res = await fetch(`${baseUrl}/games`, {
+        method: 'POST',
+        headers: {
+            'Accept': 'application/json',
+            'Client-ID': `${clientId}`,
+            'Authorization': `Bearer ${token}`,
+        },
+        body: `search "${titre.replace(/"/g,'')}";
+            fields id,name,cover.url; 
+            where platforms=(25); 
+            limit 10;`
+    });
+
+    if (!res.ok) {
+        console.warn('IGDB', res.status, await res.text());
+        return [];
+    }
+    
+    const data = await res.json();
+    return data;
+}
+
+export default function AjoutJeu ({texte,setTexte}: PropsAjout) {
+    const [token,setToken] = useState("")
     useEffect(() => {
-        getToken().then(setTexte)
+        getToken().then(setToken)
     }, [])
+
+    const [suggestions,setSuggestions] = useState<JeuData[]>([])
+    useEffect(() =>{
+        if(!token || texte.length<2) {setSuggestions([]); return}
+        const attendre = setTimeout(async () => {
+            const jeux = await getGames(texte)
+            setSuggestions(jeux)
+        }, 300)
+        return () => clearTimeout(attendre)
+    }, [texte,token])
 
     return (
       <View>
-        <Text>{texte}</Text>
+        <TextInput
+            placeholder='Billy La Banlieue'
+            value={texte}
+            onChangeText={setTexte}
+            className='input'
+        />
+        {suggestions.length>0 && (
+            <View>
+                {suggestions.map((jeu) =>(
+                    <Pressable
+                        key={jeu.id}
+                        onPress={() => { setTexte(jeu.name); setSuggestions([]) }}
+                        className='proposition'
+                    >
+                        <Text>{jeu.name}</Text>
+                    </Pressable>
+                ))}
+            </View>
+        )}
       </View>
     );
 }
