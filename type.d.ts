@@ -1,6 +1,7 @@
 declare global {
     interface DisquetteData {
             id: string;
+            nom: string;
         }
 
     interface TabIconProps {
@@ -14,14 +15,22 @@ declare global {
         icon: ImageSourcePropType;
     }
 
+    interface JeuDisquette {
+        name: string;
+        data: JeuData | null;
+    }
+
     interface PropsAjout {
         texte: string;
-        setTexte: (valeur: string) => void;
+        jeu: JeuData | null;
+        onTexte: (valeur: string) => void;
+        onChoix: (jeu: JeuData) => void;
     }
 
     interface JeuData {
         id: number;
         name: string;
+        url: string;
         cover?: {url: string};
     }
 }

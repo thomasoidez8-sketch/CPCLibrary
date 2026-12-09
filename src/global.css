@@ -21,6 +21,12 @@
     .text {
         @apply font-amstrad text-[1rem];
     }
+    .scroll_screen {
+        @apply bg-background flex-1 w-[100vw];
+    }
+    .scroll_content {
+        @apply flex-grow items-center justify-center py-5 pb-10;
+    }
 
     .line {
         @apply flex-row justify-between items-center w-[95vw] my-2 py-1 bg-lines border-borders border-solid border-2 rounded-lg;
@@ -33,10 +39,19 @@
     }
 
     .input {
-        @apply bg-white w-[60vw] h-[4vh];
+        @apply bg-white border-black border-2 rounded-lg w-[60vw] h-[6vh];
+    }
+    .input_retreci{
+        @apply bg-white border-black border-2 rounded-lg w-[52vw] h-[6vh];
+    }
+    .ico_igdb {
+        @apply w-[8vw] h-[4vh] bg-slate-700;
     }
     .proposition {
-        @apply bg-white w-[58vw] h-[4vh] border-borders border-y-2;
+        @apply flex-row items-center bg-white w-[60vw] h-[80px] px-2 border-borders border-2 rounded-lg;
+    }
+    .ico_jeu {
+        @apply w-[65px] h-[75px] mr-2;
     }
 
     .tabs-icon {

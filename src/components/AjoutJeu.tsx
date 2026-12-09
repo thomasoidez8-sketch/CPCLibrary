@@ -1,6 +1,7 @@
-import { Pressable, Text, TextInput, View } from 'react-native'
+import { Pressable, Image, Text, TextInput, View } from 'react-native'
 import React, {useState, useEffect} from 'react'
 import * as SecureStore from 'expo-secure-store'
+import clsx from 'clsx';
 
 export async function getToken() {
     const authApi = process.env.EXPO_PUBLIC_OAUTH_API;
@@ -39,8 +40,8 @@ export async function getGames(titre: string){
             'Authorization': `Bearer ${token}`,
         },
         body: `search "${titre.replace(/"/g,'')}";
-            fields id,name,cover.url; 
-            where platforms=(25); 
+            fields id,name,url,cover.url; 
+            where platforms=(25,506); 
             limit 10;`
     });
 
@@ -53,7 +54,7 @@ export async function getGames(titre: string){
     return data;
 }
 
-export default function AjoutJeu ({texte,setTexte}: PropsAjout) {
+export default function AjoutJeu ({texte, jeu, onTexte, onChoix}: PropsAjout) {
     const [token,setToken] = useState("")
     useEffect(() => {
         getToken().then(setToken)
@@ -61,31 +62,34 @@ export default function AjoutJeu ({texte,setTexte}: PropsAjout) {
 
     const [suggestions,setSuggestions] = useState<JeuData[]>([])
     useEffect(() =>{
-        if(!token || texte.length<2) {setSuggestions([]); return}
+        if(!token || texte.length<2 || jeu) {setSuggestions([]); return}
         const attendre = setTimeout(async () => {
             const jeux = await getGames(texte)
             setSuggestions(jeux)
         }, 300)
         return () => clearTimeout(attendre)
-    }, [texte,token])
+    }, [texte,token, jeu])
 
     return (
       <View>
         <TextInput
             placeholder='Billy La Banlieue'
             value={texte}
-            onChangeText={setTexte}
-            className='input'
+            onChangeText={onTexte}
+            className={clsx(!jeu?.id && 'input', jeu?.id && 'input_retreci')}
         />
         {suggestions.length>0 && (
             <View>
                 {suggestions.map((jeu) =>(
                     <Pressable
                         key={jeu.id}
-                        onPress={() => { setTexte(jeu.name); setSuggestions([]) }}
+                        onPress={() => onChoix(jeu) }
                         className='proposition'
                     >
-                        <Text>{jeu.name}</Text>
+                        {jeu.cover &&
+                            <Image className='ico_jeu' source={{uri: `https:${jeu.cover.url}`}} resizeMode='contain'/>
+                        }
+                        <Text className='flex-1'>{jeu.name}</Text>
                     </Pressable>
                 ))}
             </View>
