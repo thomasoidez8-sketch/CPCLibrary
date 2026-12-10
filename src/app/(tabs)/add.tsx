@@ -68,20 +68,23 @@ export default function add () {
 
   return (
     <KeyboardAvoidingView behavior="padding" style={{ flex: 1 }}>
+      <View className='bg-background w-[100vw] items-center pt-3'>
+        <Text className='title2'> Ajouter une disquette </Text>
+        <Text>-------------------------------------</Text>
+      </View>
       <ScrollView
         className='scroll_screen'
         contentContainerClassName="scroll_content"
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="none"
       >
-        <Text className='title2'> Ajouter une disquette </Text>
-        <Text>-------------------------------------</Text>
         <View className='m-10 items-center'>
           <Text className='text my-2'>Nom de la disquette</Text>
           <TextInput
             placeholder='Dream Team Collection'
             onChangeText={(name => setName(name))}
             className='input'
+            maxLength={30}
           />
           <Text className='text mt-5 mb-2'>Jeu(x)</Text>
           {lignes.map((ligne, i) =>
@@ -99,10 +102,11 @@ export default function add () {
           )}
         </View>
         <Pressable
+          className='btn_save active:btn_save_click'
           onPress={save}
           disabled={enregistrement}
         >
-          <Text className='text'>Enregistrer</Text>
+          <Text className='text color-white'>Enregistrer</Text>
         </Pressable>
       </ScrollView>
     </KeyboardAvoidingView>

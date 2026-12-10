@@ -16,7 +16,7 @@
         @apply font-anton text-[2rem];
     }
     .logo {
-        @apply h-48
+        @apply h-48;
     }
     .text {
         @apply font-amstrad text-[1rem];
@@ -25,17 +25,51 @@
         @apply bg-background flex-1 w-[100vw];
     }
     .scroll_content {
-        @apply flex-grow items-center justify-center py-5 pb-10;
+        @apply flex-grow items-center py-20 pb-10;
     }
 
     .line {
         @apply flex-row justify-between items-center w-[95vw] my-2 py-1 bg-lines border-borders border-solid border-2 rounded-lg;
     }
+    .disk_bubble {
+        @apply justify-center items-center mr-3 ml-2 my-5 bg-slate-600/50 w-[8rem] h-[10rem] rounded-xl;
+    }
     .disk_img {
-        @apply z-20 h-20 w-20;
+        @apply z-20 h-[6rem] w-[6rem];
     }
     .disk_id {
         @apply z-10 text-[5rem] text-diskId font-semibold pr-4;
+    }
+    .disk_txt {
+        @apply text-white font-medium z-10 text-[1rem] max-w-[7rem] text-center;
+    }
+    .plus {
+        @apply justify-center items-center w-[65px] h-[75px];
+    }
+
+    .modal {
+        @apply h-[60vh] w-[100vw] bg-lines/90 border-t-4 border-borders items-center;
+    }
+    .games_view {
+        @apply w-[90vw] max-h-[250px] bg-black/85 border-borders border-2 rounded-lg;
+    }
+    .games_content {
+        @apply flex-row flex-wrap justify-center items-center p-1;
+    }
+    .game_cover {
+        @apply h-[105px] w-auto aspect-[3/4] mx-2 my-1;
+    }
+    .unknow_game {
+        @apply h-[105px] w-[79px] justify-center items-center;
+    }
+    .unknow_title {
+        @apply color-white text-center w-[90px];
+    }
+    .del_btn {
+        @apply items-center justify-center w-[50vw] py-5 m-8 border-red-600 border-2 rounded-lg bg-red-300/95;
+    }
+    .close_btn {
+        @apply items-center justify-center w-[50vw] py-5 border-slate-600 border-2 rounded-lg bg-slate-300/95;
     }
 
     .input {
@@ -52,6 +86,13 @@
     }
     .ico_jeu {
         @apply w-[65px] h-[75px] mr-2;
+    }
+
+    .btn_save {
+        @apply bg-btnRest border-black border-2 rounded-lg w-[54vw] h-[4vh] items-center justify-center;
+    }
+    .btn_save_click {
+        @apply bg-btnClick w-[50vw] h-[3vh] my-[0.5vh];
     }
 
     .tabs-icon {

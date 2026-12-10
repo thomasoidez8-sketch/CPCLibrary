@@ -71,7 +71,7 @@ export default function AjoutJeu ({texte, jeu, onTexte, onChoix}: PropsAjout) {
     }, [texte,token, jeu])
 
     return (
-      <View>
+    <View>
         <TextInput
             placeholder='Billy La Banlieue'
             value={texte}
@@ -94,6 +94,6 @@ export default function AjoutJeu ({texte, jeu, onTexte, onChoix}: PropsAjout) {
                 ))}
             </View>
         )}
-      </View>
+    </View>
     );
 }

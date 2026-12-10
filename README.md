@@ -1,56 +1,49 @@
-# Welcome to your Expo app 👋
+# CPC Library
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+CPC Library est une application mobile vous permettant d'organiser votre bibliothèque de disquettes pour votre Amstrad CPC 6128 ! Vous pouvez renseigner dans l'application les jeux contenus sur votre disquette et ainsi savoir où retrouver votre jeu sans insérer chaque disquette.
 
-## Get started
+## API utilisée
 
-1. Install dependencies
+Grâce à l'API d'IGDB vous pouvez accéder directement à la page IGDB de votre jeu en cliquant dessus ! (A condition que ce dernier soit référencé sur le site, auquel cas la description de votre jeu ne se limitera qu'à son nom.)
+
+## Installation
+
+1. Installer les dépendances
 
    ```bash
    npm install
    ```
 
-2. Start the app
+2. Créer un fichier .env
+
+   ```bash
+   cp .env.example .env
+   ```
+
+3. Compléter le .env avec les clés API
+
+4. Lancer l'application
 
    ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+## Images de l'application
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+![](./assets/Captures/accueil.png)
+Ecran d'accueil
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+![](./assets/Captures/liste.png)
+Liste de vos disquettes
 
-## Get a fresh project
+![](./assets/Captures/modale.png)
+Visualisation des jeux contenus dans la disquette
 
-When you're ready, run:
+![](./assets/Captures/form.png)
+Page d'ajout d'une nouvelle disquette
 
-```bash
-npm run reset-project
-```
+### Usage de l'IA
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
-
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+L'IA a principalement été utilisée afin de comprendre les spécificités du TypeScript ainsi que pour l'usage des bibliothèques supplémentaires, tel que expo-sqlite.
+Elle a également servi au débug et à trouver la cause du disfonctionnement rapidement et en comprendre la cause.
+Enfin elle a aussi été en grande partie utilisé pour comprendre le fonctionnement des appels de l'API et de la génération du token.

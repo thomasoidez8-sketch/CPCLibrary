@@ -33,6 +33,14 @@ declare global {
         url: string;
         cover?: {url: string};
     }
+    
+    interface JeuLocal {
+        id: number;
+        idApi: number | null;
+        nom: string;
+        coverUrl: string | null;
+        url: string | null;
+    }
 }
 
 export {};
